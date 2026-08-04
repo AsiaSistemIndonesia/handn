@@ -16,6 +16,9 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: "Harahap & Natapraja Law Firm | Official Portal",
+  icons: {
+    icon: "/img/assets/logo.jpeg",
+  },
   description:
     "Harahap & Natapraja Law Firm offers specialized legal advisory, corporate governance, and dispute resolution services. Official web platform under development.",
   keywords: [
@@ -44,4 +47,3 @@ export default function RootLayout({
     </html>
   );
 }
-
