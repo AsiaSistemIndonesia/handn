@@ -295,11 +295,13 @@ export default function Home() {
     };
   }, []);
 
-  function scrollToPractice(event: MouseEvent<HTMLAnchorElement>) {
+  function scrollToSection(event: MouseEvent<HTMLAnchorElement>) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const target = document.getElementById("practice-areas");
+    const hash = event.currentTarget.hash;
+    const target = document.getElementById(hash.slice(1));
     if (!target) return;
     event.preventDefault();
+    setMenuOpen(false);
     if (scrollFrame.current !== null) cancelAnimationFrame(scrollFrame.current);
 
     const start = window.scrollY;
@@ -307,7 +309,7 @@ export default function Home() {
     const destination = Math.max(0, start + target.getBoundingClientRect().top - offset);
     const finish = () => {
       scrollFrame.current = null;
-      window.history.replaceState(null, "", "#practice-areas");
+      window.history.replaceState(null, "", hash);
       target.focus({ preventScroll: true });
     };
 
@@ -334,7 +336,7 @@ export default function Home() {
   }
 
   return (
-    <div className={styles.home} lang={language} id="home">
+    <div className={styles.home} lang={language} id="home" tabIndex={-1}>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-4"
@@ -402,7 +404,7 @@ export default function Home() {
               <a
                 href={links[index]}
                 key={links[index]}
-                onClick={() => setMenuOpen(false)}
+                onClick={scrollToSection}
               >
                 {label}
               </a>
@@ -449,7 +451,7 @@ export default function Home() {
           </div>
           <a
             href="#practice-areas"
-            onClick={scrollToPractice}
+            onClick={scrollToSection}
             aria-label={text.practice}
             className={`${styles.button} ${styles.outline} ${styles.scrollDown}`}
           >
@@ -508,6 +510,7 @@ export default function Home() {
 
         <section
           id="our-approach"
+          tabIndex={-1}
           className={styles.approach}
           aria-labelledby="approach-title"
         >
@@ -534,6 +537,7 @@ export default function Home() {
 
         <section
           id="partners"
+          tabIndex={-1}
           className={styles.partners}
           aria-labelledby="partners-title"
         >
@@ -570,6 +574,7 @@ export default function Home() {
 
         <section
           id="contact"
+          tabIndex={-1}
           className={styles.contact}
           aria-labelledby="contact-title"
         >
